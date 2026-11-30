@@ -48,12 +48,9 @@ export default function HowItWorks() {
         </div>
 
         {/* Steps */}
-        <div className="grid md:grid-cols-3 gap-8 relative">
-          {/* Connector line */}
-          <div className="hidden md:block absolute top-8 left-[16.67%] right-[16.67%] h-px bg-[#BCC5E3] dark:bg-[#2d3a55] z-0" />
-
+        <div className="grid md:grid-cols-3 gap-8">
           {steps.map((step, i) => (
-            <div key={step.number} className="relative z-10">
+            <div key={step.number}>
               {/* Number circle */}
               <div
                 className={`w-16 h-16 rounded-full flex items-center justify-center font-bold text-xl mb-6 border-2 ${
