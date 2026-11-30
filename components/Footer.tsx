@@ -111,7 +111,7 @@ export default function Footer() {
                   {["Features", "Pricing", "How It Works"].map((link) => (
                     <li key={link}>
                       <a
-                        href={`#${link.toLowerCase().replace(/\s+/g, "-")}`}
+                        href={`/#${link.toLowerCase().replace(/\s+/g, "-")}`}
                         className="text-white/70 hover:text-white text-sm transition-colors"
                       >
                         {link}

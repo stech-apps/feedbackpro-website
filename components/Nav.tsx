@@ -4,6 +4,15 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
+// Main menu order, shared by the desktop and mobile menus
+const menuLinks = [
+  { label: "Features", href: "/#features" },
+  { label: "How It Works", href: "/#how-it-works" },
+  { label: "Private Server", href: "/private-server" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "Blog", href: "/blog" },
+];
+
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -55,26 +64,24 @@ export default function Nav() {
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-8">
-          {["Features", "How It Works", "Pricing"].map((item) => (
-            <a
-              key={item}
-              href={`/#${item.toLowerCase().replace(/\s+/g, "-")}`}
-              className="text-[#3B4862] dark:text-[#8fa3c8] hover:text-[#0F1523] dark:hover:text-white text-sm font-medium transition-colors"
-            >
-              {item}
-            </a>
-          ))}
-          <Link
-            href="/blog"
-            className="text-[#3B4862] dark:text-[#8fa3c8] hover:text-[#0F1523] dark:hover:text-white text-sm font-medium transition-colors"
-          >
-            Blog
-          </Link>
+        <div className="hidden lg:flex items-center gap-8">
+          {menuLinks.map(({ label, href }) => {
+            // Plain anchors for home page sections, router links for separate pages
+            const Tag = href.startsWith("/#") ? "a" : Link;
+            return (
+              <Tag
+                key={label}
+                href={href}
+                className="text-[#3B4862] dark:text-[#8fa3c8] hover:text-[#0F1523] dark:hover:text-white text-sm font-medium transition-colors"
+              >
+                {label}
+              </Tag>
+            );
+          })}
         </div>
 
         {/* CTA */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           {/* Dark mode toggle */}
           <button
             onClick={toggleDark}
@@ -113,7 +120,7 @@ export default function Nav() {
 
         {/* Mobile menu button */}
         <button
-          className="md:hidden p-2 text-[#3B4862] dark:text-[#8fa3c8] hover:text-[#0F1523] dark:hover:text-white"
+          className="lg:hidden p-2 text-[#3B4862] dark:text-[#8fa3c8] hover:text-[#0F1523] dark:hover:text-white"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >
@@ -137,24 +144,28 @@ export default function Nav() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden bg-[#FAFBFF] dark:bg-[#1a2235] border-b border-[#BCC5E3] dark:border-[#2d3a55] px-6 py-4 flex flex-col gap-4">
-          {["Features", "How It Works", "Pricing"].map((item) => (
-            <a
-              key={item}
-              href={`/#${item.toLowerCase().replace(/\s+/g, "-")}`}
-              className="text-[#0F1523] dark:text-[#c5d4ee] text-sm font-medium"
-              onClick={() => setMenuOpen(false)}
-            >
-              {item}
-            </a>
-          ))}
-          <Link
-            href="/blog"
+        <div className="lg:hidden bg-[#FAFBFF] dark:bg-[#1a2235] border-b border-[#BCC5E3] dark:border-[#2d3a55] px-6 py-4 flex flex-col gap-4">
+          {menuLinks.map(({ label, href }) => {
+            // Plain anchors for home page sections, router links for separate pages
+            const Tag = href.startsWith("/#") ? "a" : Link;
+            return (
+              <Tag
+                key={label}
+                href={href}
+                className="text-[#0F1523] dark:text-[#c5d4ee] text-sm font-medium"
+                onClick={() => setMenuOpen(false)}
+              >
+                {label}
+              </Tag>
+            );
+          })}
+          <a
+            href="https://cloud.feedbackpro.io/account/login"
             className="text-[#0F1523] dark:text-[#c5d4ee] text-sm font-medium"
             onClick={() => setMenuOpen(false)}
           >
-            Blog
-          </Link>
+            Sign in
+          </a>
           <a
             href="https://cloud.feedbackpro.io/account/register"
             className="bg-[#00174b] text-white text-sm font-semibold px-4 py-2.5 rounded-lg text-center"
