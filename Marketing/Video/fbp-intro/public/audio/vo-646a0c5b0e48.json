@@ -1,0 +1,52 @@
+{
+  "text": "Or set up an Android tablet at your reception.",
+  "duration": 2.414875,
+  "speechEnd": 2.415,
+  "words": [
+    {
+      "text": "Or",
+      "start": 0,
+      "end": 0.163
+    },
+    {
+      "text": "set",
+      "start": 0.209,
+      "end": 0.36
+    },
+    {
+      "text": "up",
+      "start": 0.406,
+      "end": 0.488
+    },
+    {
+      "text": "an",
+      "start": 0.534,
+      "end": 0.592
+    },
+    {
+      "text": "Android",
+      "start": 0.662,
+      "end": 0.987
+    },
+    {
+      "text": "tablet",
+      "start": 1.01,
+      "end": 1.405
+    },
+    {
+      "text": "at",
+      "start": 1.451,
+      "end": 1.556
+    },
+    {
+      "text": "your",
+      "start": 1.602,
+      "end": 1.718
+    },
+    {
+      "text": "reception.",
+      "start": 1.753,
+      "end": 2.415
+    }
+  ]
+}

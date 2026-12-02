@@ -1,0 +1,52 @@
+{
+  "text": "Share it by QR code, SMS, email or WhatsApp.",
+  "duration": 4.040272,
+  "speechEnd": 4.04,
+  "words": [
+    {
+      "text": "Share",
+      "start": 0,
+      "end": 0.279
+    },
+    {
+      "text": "it",
+      "start": 0.302,
+      "end": 0.372
+    },
+    {
+      "text": "by",
+      "start": 0.418,
+      "end": 0.511
+    },
+    {
+      "text": "QR",
+      "start": 0.58,
+      "end": 0.848
+    },
+    {
+      "text": "code,",
+      "start": 0.94,
+      "end": 1.312
+    },
+    {
+      "text": "SMS,",
+      "start": 1.591,
+      "end": 2.194
+    },
+    {
+      "text": "email",
+      "start": 2.438,
+      "end": 2.81
+    },
+    {
+      "text": "or",
+      "start": 3.053,
+      "end": 3.204
+    },
+    {
+      "text": "WhatsApp.",
+      "start": 3.274,
+      "end": 4.04
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "text": "Every customer has something to tell you.",
+  "duration": 2.368435,
+  "speechEnd": 2.368,
+  "words": [
+    {
+      "text": "Every",
+      "start": 0,
+      "end": 0.244
+    },
+    {
+      "text": "customer",
+      "start": 0.302,
+      "end": 0.697
+    },
+    {
+      "text": "has",
+      "start": 0.755,
+      "end": 0.859
+    },
+    {
+      "text": "something",
+      "start": 0.906,
+      "end": 1.219
+    },
+    {
+      "text": "to",
+      "start": 1.265,
+      "end": 1.324
+    },
+    {
+      "text": "tell",
+      "start": 1.37,
+      "end": 1.533
+    },
+    {
+      "text": "you.",
+      "start": 1.591,
+      "end": 2.368
+    }
+  ]
+}

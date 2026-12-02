@@ -1,0 +1,37 @@
+{
+  "text": "Try FeedbackPro free for one month.",
+  "duration": 2.321995,
+  "speechEnd": 2.322,
+  "words": [
+    {
+      "text": "Try",
+      "start": 0,
+      "end": 0.244
+    },
+    {
+      "text": "FeedbackPro",
+      "start": 0.313,
+      "end": 0.917
+    },
+    {
+      "text": "free",
+      "start": 0.998,
+      "end": 1.265
+    },
+    {
+      "text": "for",
+      "start": 1.324,
+      "end": 1.451
+    },
+    {
+      "text": "one",
+      "start": 1.521,
+      "end": 1.672
+    },
+    {
+      "text": "month.",
+      "start": 1.707,
+      "end": 2.322
+    }
+  ]
+}

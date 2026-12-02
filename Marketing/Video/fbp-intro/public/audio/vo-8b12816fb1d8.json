@@ -1,0 +1,47 @@
+{
+  "text": "But most of it walks out the door.",
+  "duration": 2.089796,
+  "speechEnd": 2.09,
+  "words": [
+    {
+      "text": "But",
+      "start": 0,
+      "end": 0.209
+    },
+    {
+      "text": "most",
+      "start": 0.267,
+      "end": 0.476
+    },
+    {
+      "text": "of",
+      "start": 0.522,
+      "end": 0.592
+    },
+    {
+      "text": "it",
+      "start": 0.65,
+      "end": 0.743
+    },
+    {
+      "text": "walks",
+      "start": 0.801,
+      "end": 1.091
+    },
+    {
+      "text": "out",
+      "start": 1.138,
+      "end": 1.277
+    },
+    {
+      "text": "the",
+      "start": 1.324,
+      "end": 1.393
+    },
+    {
+      "text": "door.",
+      "start": 1.428,
+      "end": 2.09
+    }
+  ]
+}

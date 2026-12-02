@@ -1,0 +1,520 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Brand Video Kit: video.json",
+  "description": "Everything about one video: brand, voice, sound, formats and the scenes. `npm run validate` checks more than this schema can (media files exist, cue words are in the narration).",
+  "type": "object",
+  "required": [
+    "brand",
+    "scenes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string",
+      "description": "Short name used in the output file names."
+    },
+    "title": {
+      "type": "string",
+      "description": "Headline for the thumbnail. Defaults to the first title scene."
+    },
+    "brand": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tagline": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "description": "Address shown on the closing scene."
+        },
+        "logo": {
+          "type": "string",
+          "description": "A file in public/media/, an absolute path, or an https:// address (downloaded once into public/media/brand/)."
+        },
+        "mode": {
+          "enum": [
+            "light",
+            "dark"
+          ]
+        },
+        "colors": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "bg": {
+              "$ref": "#/definitions/hex"
+            },
+            "surface": {
+              "$ref": "#/definitions/hex"
+            },
+            "ink": {
+              "$ref": "#/definitions/hex"
+            },
+            "muted": {
+              "$ref": "#/definitions/hex"
+            },
+            "line": {
+              "$ref": "#/definitions/hex"
+            },
+            "accent": {
+              "$ref": "#/definitions/hex"
+            },
+            "accent2": {
+              "$ref": "#/definitions/hex"
+            }
+          }
+        },
+        "fonts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "display": {
+              "type": "string",
+              "description": "CSS font-family for headings."
+            },
+            "text": {
+              "type": "string",
+              "description": "CSS font-family for body text."
+            },
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "family",
+                  "src"
+                ],
+                "properties": {
+                  "family": {
+                    "type": "string"
+                  },
+                  "src": {
+                    "type": "string",
+                    "description": "File in public/media/."
+                  },
+                  "weight": {
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "google": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9 ]+(:[0-9]{3}(,[0-9]{3})*)?$"
+              },
+              "description": "Open-source Google Fonts to fetch automatically (from Fontsource on the npm registry), e.g. [\"Figtree:400,600,700\"]. Latin letters only; for Urdu or Arabic add a font file with files."
+            }
+          }
+        },
+        "gradient": {
+          "type": "boolean",
+          "description": "true (default): buttons, badges and big numbers use an accent-to-accent2 gradient. false: solid accent colour, for brands whose site uses flat colour."
+        },
+        "logoIsMark": {
+          "type": "boolean",
+          "description": "true when the logo is only a symbol (no name in it): the brand name is written next to it."
+        },
+        "buttonShape": {
+          "enum": [
+            "pill",
+            "rounded",
+            "square"
+          ],
+          "description": "Shape of the call-to-action button: pill (default), rounded corners, or square (nearly sharp corners)."
+        }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "voiceId": {
+          "type": "string",
+          "description": "An ElevenLabs voice id from your voice library."
+        },
+        "modelId": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string",
+          "description": "Language code used in the caption file name, such as en or ur."
+        },
+        "outputFormat": {
+          "type": "string",
+          "description": "ElevenLabs output format. Default mp3_44100_128."
+        },
+        "stability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Default 0.5: steady, natural narration."
+        },
+        "similarityBoost": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Default 0.75."
+        },
+        "style": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Default 0: no exaggerated style, the cleanest delivery."
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 1.2,
+          "description": "Speaking speed, default 1.0."
+        },
+        "speakerBoost": {
+          "type": "boolean",
+          "description": "Default true."
+        },
+        "seed": {
+          "type": "integer"
+        }
+      }
+    },
+    "music": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string",
+          "description": "A music file in public/media/ used instead of generating music."
+        },
+        "volume": {
+          "type": "number"
+        }
+      }
+    },
+    "sfx": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "only": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "whoosh",
+              "pop",
+              "click",
+              "sparkle"
+            ]
+          }
+        }
+      }
+    },
+    "captions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "maxWordsWide": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "maxWordsNarrow": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "position": {
+          "enum": [
+            "bottom",
+            "top"
+          ]
+        }
+      }
+    },
+    "formats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "wide",
+          "square",
+          "tall"
+        ]
+      },
+      "description": "wide 1920x1080, square 1080x1080, tall 1080x1920."
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": {
+        "$ref": "#/definitions/scene"
+      }
+    }
+  },
+  "definitions": {
+    "hex": {
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+    },
+    "say": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ]
+    },
+    "cue": {
+      "type": "string",
+      "description": "A word from the narration that triggers this item, like \"faster\" or \"faster#2\" for the second time it is spoken."
+    },
+    "icon": {
+      "enum": [
+        "check",
+        "bolt",
+        "shield",
+        "clock",
+        "star",
+        "heart",
+        "globe",
+        "lock",
+        "chart",
+        "users",
+        "gear",
+        "rocket",
+        "play",
+        "mail",
+        "bell",
+        "search",
+        "code",
+        "cloud",
+        "layers",
+        "sparkle",
+        "arrow",
+        "target",
+        "link",
+        "download",
+        "edit"
+      ]
+    },
+    "scene": {
+      "type": "object",
+      "required": [
+        "type",
+        "say"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "title",
+            "bullets",
+            "media",
+            "stats",
+            "steps",
+            "quote",
+            "cta",
+            "hook",
+            "reveal",
+            "screen",
+            "devices",
+            "logos"
+          ]
+        },
+        "say": {
+          "$ref": "#/definitions/say"
+        },
+        "show": {
+          "$ref": "#/definitions/say"
+        },
+        "transition": {
+          "enum": [
+            "none",
+            "ripple",
+            "zoom",
+            "slideUp",
+            "slideLeft"
+          ]
+        },
+        "lead": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "tail": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "at": {
+          "$ref": "#/definitions/cue"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "eyebrow": {
+          "type": "string"
+        },
+        "src": {
+          "type": "string",
+          "description": "Media scene: a file in public/media/, or sample:dashboard / sample:form."
+        },
+        "frame": {
+          "enum": [
+            "window",
+            "phone",
+            "none"
+          ]
+        },
+        "fit": {
+          "enum": [
+            "cover",
+            "contain"
+          ],
+          "description": "cover fills the frame (may crop); contain shows the whole picture."
+        },
+        "windowTitle": {
+          "type": "string"
+        },
+        "zoom": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "focus": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          }
+        },
+        "callouts": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "text",
+              "x",
+              "y"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "at": {
+                "$ref": "#/definitions/cue"
+              }
+            }
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "icon": {
+                "$ref": "#/definitions/icon"
+              },
+              "at": {
+                "$ref": "#/definitions/cue"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "prefix": {
+                "type": "string"
+              },
+              "suffix": {
+                "type": "string"
+              },
+              "decimals": {
+                "type": "integer"
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "quote": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "button": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

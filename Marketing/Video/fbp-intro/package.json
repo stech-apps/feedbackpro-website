@@ -1,0 +1,34 @@
+{
+  "name": "brand-video-kit-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A narrated, captioned launch video rendered with HyperFrames and ElevenLabs, driven by video.json.",
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs",
+    "validate": "node scripts/validate.mjs",
+    "studio": "node scripts/studio.mjs",
+    "voice": "node scripts/voiceover.mjs",
+    "voice:test": "node scripts/voiceover.mjs --test",
+    "sfx": "node scripts/sfx.mjs",
+    "captions": "node scripts/captions.mjs",
+    "finalize": "node scripts/finalize.mjs",
+    "build": "node scripts/build.mjs",
+    "new": "node scripts/new-video.mjs",
+    "typecheck": "tsc --noEmit",
+    "mix": "node scripts/mix.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.25.0",
+    "hyperframes": "0.10.6",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22.19"
+  }
+}

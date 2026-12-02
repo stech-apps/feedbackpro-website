@@ -1,0 +1,27 @@
+{
+  "text": "It even works offline.",
+  "duration": 1.393197,
+  "speechEnd": 1.393,
+  "words": [
+    {
+      "text": "It",
+      "start": 0,
+      "end": 0.174
+    },
+    {
+      "text": "even",
+      "start": 0.221,
+      "end": 0.383
+    },
+    {
+      "text": "works",
+      "start": 0.43,
+      "end": 0.673
+    },
+    {
+      "text": "offline.",
+      "start": 0.72,
+      "end": 1.393
+    }
+  ]
+}

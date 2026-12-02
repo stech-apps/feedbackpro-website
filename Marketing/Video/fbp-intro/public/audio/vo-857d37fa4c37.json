@@ -1,0 +1,47 @@
+{
+  "text": "Collect feedback everywhere, and act on it anywhere.",
+  "duration": 2.925714,
+  "speechEnd": 2.926,
+  "words": [
+    {
+      "text": "Collect",
+      "start": 0,
+      "end": 0.372
+    },
+    {
+      "text": "feedback",
+      "start": 0.406,
+      "end": 0.789
+    },
+    {
+      "text": "everywhere,",
+      "start": 0.848,
+      "end": 1.382
+    },
+    {
+      "text": "and",
+      "start": 1.591,
+      "end": 1.741
+    },
+    {
+      "text": "act",
+      "start": 1.811,
+      "end": 2.009
+    },
+    {
+      "text": "on",
+      "start": 2.067,
+      "end": 2.148
+    },
+    {
+      "text": "it",
+      "start": 2.194,
+      "end": 2.276
+    },
+    {
+      "text": "anywhere.",
+      "start": 2.345,
+      "end": 2.926
+    }
+  ]
+}

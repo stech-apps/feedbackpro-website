@@ -2,9 +2,19 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { withUtms } from "@/lib/track";
+import { hasIntroVideo } from "@/lib/introVideo";
+import { IntroVideoModal, PlayOverlay, trackVideoOpen } from "@/components/IntroVideo";
 
 export default function Hero() {
+  const [videoOpen, setVideoOpen] = useState(false);
+  const showVideo = hasIntroVideo();
+  const openVideo = (placement: string) => {
+    trackVideoOpen(placement);
+    setVideoOpen(true);
+  };
+
   return (
     <section className="relative pt-32 pb-24 overflow-hidden bg-[#F2F6FF] dark:bg-[#0f1523]">
       {/* Subtle grid background */}
@@ -46,7 +56,7 @@ export default function Hero() {
             </p>
 
             {/* Hero image — mobile only */}
-            <div className="lg:hidden mb-8 rounded-2xl overflow-hidden shadow-xl">
+            <div className="lg:hidden mb-8 rounded-2xl overflow-hidden shadow-xl relative">
               <Image
                 src="/images/hero-tablet.png"
                 alt="FeedbackPro tablet survey app"
@@ -55,6 +65,7 @@ export default function Hero() {
                 className="w-full h-auto"
                 priority
               />
+              {showVideo && <PlayOverlay onClick={() => openVideo("hero_image_mobile")} />}
             </div>
 
             {/* CTA form */}
@@ -80,6 +91,20 @@ export default function Hero() {
             <p className="text-xs text-[#697890] dark:text-[#4d6080]">
               Free for 1 month · No credit card required · 100 responses included
             </p>
+            {showVideo && (
+              <button
+                type="button"
+                onClick={() => openVideo("hero_link")}
+                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#2563eb] dark:text-[#60a5fa] hover:underline"
+              >
+                <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[#2563eb] text-white">
+                  <svg viewBox="0 0 24 24" className="w-3 h-3 ml-0.5" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+                Watch the 70-second overview
+              </button>
+            )}
             <p className="text-xs text-[#697890] dark:text-[#4d6080] mt-2">
               Need it fully on-premise?{" "}
               <Link href="/private-server" className="text-[#2563eb] dark:text-[#60a5fa] font-semibold hover:underline">
@@ -133,9 +158,11 @@ export default function Hero() {
               className="w-full h-auto rounded-2xl shadow-2xl"
               priority
             />
+            {showVideo && <PlayOverlay onClick={() => openVideo("hero_image")} />}
           </div>
         </div>
       </div>
+      <IntroVideoModal open={videoOpen} onClose={() => setVideoOpen(false)} />
     </section>
   );
 }

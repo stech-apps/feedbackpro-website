@@ -1,0 +1,302 @@
+{
+  "$schema": "./video.schema.json",
+  "slug": "FeedbackPro-Intro",
+  "brand": {
+    "name": "FeedbackPro",
+    "tagline": "Collect feedback everywhere. Act on it anywhere.",
+    "url": "feedbackpro.io",
+    "logo": "brand/feedbackpro-logo-web.svg",
+    "mode": "light",
+    "gradient": false,
+    "colors": {
+      "bg": "#F2F6FF",
+      "surface": "#FAFBFF",
+      "ink": "#0F1523",
+      "muted": "#3B4862",
+      "line": "#BCC5E3",
+      "accent": "#2563EB",
+      "accent2": "#00174B"
+    },
+    "fonts": {
+      "display": "Manrope, system-ui, sans-serif",
+      "text": "Inter, system-ui, sans-serif",
+      "google": [
+        "Manrope:600,700,800",
+        "Inter:400,500,600"
+      ]
+    },
+    "buttonShape": "square"
+  },
+  "voice": {
+    "voiceId": "wrHdxd5OU8KhX2yo1gWt",
+    "modelId": "eleven_multilingual_v2",
+    "language": "en"
+  },
+  "music": {
+    "enabled": true,
+    "prompt": "Premium, modern, optimistic instrumental for a polished B2B software launch video. Clean minimal piano and soft plucked synth motif, warm airy pads, subtle pulsing bass, light modern percussion that builds gently from the start. 105 BPM, major key, confident and uplifting but understated, like a top tech company keynote reveal. Soft intro, gradual lift in the middle, ends on a calm resolved final chord. No vocals."
+  },
+  "sfx": {
+    "enabled": true,
+    "only": [
+      "click"
+    ]
+  },
+  "captions": {
+    "enabled": false
+  },
+  "formats": [
+    "wide",
+    "square",
+    "tall"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "transition": "none",
+      "highlight": [
+        "door."
+      ],
+      "exitAt": "walks",
+      "say": [
+        "Every customer has something to tell you.",
+        "But most of it walks out the door."
+      ],
+      "tail": 1.0
+    },
+    {
+      "type": "reveal",
+      "transition": "ripple",
+      "atA": "Collect",
+      "atB": "act",
+      "say": [
+        "Meet FeedbackPro.",
+        "Collect feedback everywhere, and act on it anywhere."
+      ]
+    },
+    {
+      "type": "screen",
+      "transition": "slideUp",
+      "src": "shots/design-your-survey.png",
+      "aspect": 2.0197,
+      "eyebrow": "Design",
+      "title": "A branded survey in minutes.",
+      "windowTitle": "cloud.feedbackpro.io",
+      "targets": [
+        {
+          "x": 36,
+          "y": 35,
+          "label": "Star ratings",
+          "at": "ratings",
+          "zoom": 1.6
+        },
+        {
+          "x": 21,
+          "y": 63,
+          "label": "Smiley scales",
+          "at": "smiley",
+          "zoom": 1.8
+        },
+        {
+          "x": 20.5,
+          "y": 69,
+          "label": "NPS",
+          "at": "NPS",
+          "zoom": 1.8
+        },
+        {
+          "x": 91,
+          "y": 87,
+          "label": "Save and publish",
+          "at": "publish",
+          "zoom": 1.6
+        }
+      ],
+      "say": [
+        "Design a branded survey in minutes.",
+        "Add star ratings, smiley scales and NPS, then publish."
+      ],
+      "tail": 1.2
+    },
+    {
+      "type": "devices",
+      "transition": "slideLeft",
+      "eyebrow": "Deploy everywhere",
+      "title": "Meet customers wherever they are.",
+      "tablet": "shots/hero-tablet.png",
+      "phone": "shots/mobile-survey.png",
+      "chips": [
+        {
+          "label": "QR code",
+          "icon": "qr",
+          "at": "QR"
+        },
+        {
+          "label": "SMS",
+          "icon": "sms",
+          "at": "SMS"
+        },
+        {
+          "label": "Email",
+          "icon": "mail",
+          "at": "email"
+        },
+        {
+          "label": "WhatsApp",
+          "icon": "chat",
+          "at": "WhatsApp"
+        },
+        {
+          "label": "Android tablet kiosk",
+          "icon": "tablet",
+          "at": "tablet"
+        }
+      ],
+      "say": [
+        "Share it by QR code, SMS, email or WhatsApp.",
+        "Or set up an Android tablet at your reception."
+      ]
+    },
+    {
+      "type": "bullets",
+      "transition": "zoom",
+      "title": "No signal? No problem.",
+      "items": [
+        {
+          "icon": "cloud",
+          "title": "Works offline",
+          "text": "Collect responses with no connection.",
+          "at": "offline"
+        },
+        {
+          "icon": "lock",
+          "title": "Kiosk mode",
+          "text": "Locked to your survey at any touchpoint.",
+          "at": "kiosk"
+        },
+        {
+          "icon": "arrow",
+          "title": "Syncs automatically",
+          "text": "Responses upload when you're back online.",
+          "at": "sync"
+        }
+      ],
+      "say": [
+        "It even works offline.",
+        "Tablets run in kiosk mode, and responses sync automatically once you're back online."
+      ]
+    },
+    {
+      "type": "screen",
+      "transition": "slideUp",
+      "src": "shots/advanced-reporting.png",
+      "aspect": 1.9986,
+      "eyebrow": "Act on insights",
+      "title": "Watch the results arrive.",
+      "windowTitle": "cloud.feedbackpro.io",
+      "targets": [
+        {
+          "x": 29,
+          "y": 31,
+          "label": "Live responses",
+          "at": "live",
+          "zoom": 1.7
+        },
+        {
+          "x": 57.5,
+          "y": 31,
+          "label": "Net Promoter Score",
+          "at": "NPS",
+          "zoom": 1.8
+        },
+        {
+          "x": 84.7,
+          "y": 31,
+          "label": "Satisfaction score",
+          "at": "satisfaction",
+          "zoom": 1.8
+        },
+        {
+          "x": 37,
+          "y": 82,
+          "label": "Scheduled reports",
+          "at": "schedule",
+          "zoom": 1.4
+        }
+      ],
+      "say": [
+        "Then watch results arrive live.",
+        "Track NPS and satisfaction, and schedule reports for your team."
+      ],
+      "tail": 1.2
+    },
+    {
+      "type": "stats",
+      "transition": "slideLeft",
+      "title": "Built to move fast.",
+      "items": [
+        {
+          "value": 5,
+          "suffix": " min",
+          "label": "Average survey setup",
+          "at": "five"
+        },
+        {
+          "value": 8,
+          "suffix": "+",
+          "label": "Question types",
+          "at": "eight"
+        },
+        {
+          "value": 99.9,
+          "suffix": "%",
+          "decimals": 1,
+          "label": "Uptime guarantee",
+          "at": "ninety-nine"
+        }
+      ],
+      "say": [
+        "Set up a survey in five minutes, with eight plus question types and ninety-nine point nine percent uptime."
+      ],
+      "show": [
+        "Set up a survey in 5 minutes, with 8+ question types and 99.9% uptime."
+      ],
+      "tail": 1.8
+    },
+    {
+      "type": "logos",
+      "transition": "zoom",
+      "eyebrow": "Trusted by leading organizations",
+      "title": "From hospitals to retail and beyond.",
+      "logos": [
+        "clients/south-city-hospital.svg",
+        "clients/engro.svg",
+        "clients/pakistan-navy.png",
+        "clients/dha-lahore.svg",
+        "clients/amazon-mall.svg",
+        "clients/boulevard-mall.svg",
+        "clients/gul-ahmed.svg"
+      ],
+      "say": [
+        "Leading organizations already trust FeedbackPro."
+      ]
+    },
+    {
+      "type": "cta",
+      "transition": "ripple",
+      "title": "Try FeedbackPro free for 1 month.",
+      "subtitle": "No credit card required \u00b7 100 responses included",
+      "button": "Start collecting feedback free",
+      "at": "Start",
+      "say": [
+        "Try FeedbackPro free for one month.",
+        "No credit card required. Start at feedbackpro dot io."
+      ],
+      "show": [
+        "Try FeedbackPro free for one month.",
+        "No credit card required. Start at feedbackpro.io."
+      ]
+    }
+  ],
+  "title": "Collect feedback everywhere. Act on it anywhere."
+}

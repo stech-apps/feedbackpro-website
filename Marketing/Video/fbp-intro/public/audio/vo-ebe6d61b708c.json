@@ -1,0 +1,37 @@
+{
+  "text": "Design a branded survey in minutes.",
+  "duration": 2.414875,
+  "speechEnd": 2.415,
+  "words": [
+    {
+      "text": "Design",
+      "start": 0,
+      "end": 0.453
+    },
+    {
+      "text": "a",
+      "start": 0.499,
+      "end": 0.522
+    },
+    {
+      "text": "branded",
+      "start": 0.58,
+      "end": 0.998
+    },
+    {
+      "text": "survey",
+      "start": 1.068,
+      "end": 1.463
+    },
+    {
+      "text": "in",
+      "start": 1.544,
+      "end": 1.649
+    },
+    {
+      "text": "minutes.",
+      "start": 1.718,
+      "end": 2.415
+    }
+  ]
+}
