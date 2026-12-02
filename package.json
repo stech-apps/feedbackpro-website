@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
+    "check:hygiene": "node scripts/check-repo-hygiene.mjs --staged"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.80.0",
