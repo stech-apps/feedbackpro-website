@@ -1,59 +1,18 @@
-import fs from 'fs'
-import path from 'path'
-import matter from 'gray-matter'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import { formatPostDate, getVisiblePosts } from '@/lib/posts'
+
+// Rebuild at most once an hour so scheduled posts appear after their date.
+export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'Blog | FeedbackPro',
   description: 'Insights on customer feedback, surveys, and business growth from the FeedbackPro team.',
 }
 
-interface PostMeta {
-  slug: string
-  title: string
-  date: string
-  excerpt: string
-  featuredImage: string
-  category: string
-}
-
-function getAllPosts(): PostMeta[] {
-  const postsDir = path.join(process.cwd(), 'content', 'blog')
-  if (!fs.existsSync(postsDir)) return []
-
-  return fs
-    .readdirSync(postsDir)
-    .filter((f) => f.endsWith('.mdx'))
-    .map((file) => {
-      const slug = file.replace('.mdx', '')
-      const raw = fs.readFileSync(path.join(postsDir, file), 'utf-8')
-      const { data } = matter(raw)
-      return {
-        slug,
-        title: data.title ?? '',
-        date: data.date ?? '',
-        excerpt: data.excerpt ?? '',
-        featuredImage: data.featuredImage ?? '',
-        category: data.category ?? '',
-        draft: data.draft ?? false,
-      }
-    })
-    .filter((p) => !p.draft)
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-}
-
-function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  })
-}
-
 export default function BlogPage() {
-  const posts = getAllPosts()
+  const posts = getVisiblePosts()
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-20">
@@ -133,7 +92,7 @@ export default function BlogPage() {
                   {/* Date + CTA */}
                   <div className="flex items-center justify-between">
                     <span className="text-xs" style={{ color: 'var(--color-fp-muted-2)' }}>
-                      {formatDate(post.date)}
+                      {post.scheduled ? `Scheduled · ${formatPostDate(post.date)}` : formatPostDate(post.date)}
                     </span>
                     <span
                       className="text-sm font-semibold"

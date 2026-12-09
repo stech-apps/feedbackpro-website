@@ -10,6 +10,9 @@ import Footer from "@/components/Footer";
 import FAQ from "@/components/FAQ";
 import { INTRO_VIDEO, hasIntroVideo } from "@/lib/introVideo";
 
+// Rebuild at most once an hour so scheduled blog posts appear after their date.
+export const revalidate = 3600;
+
 const videoJsonLd = {
   "@context": "https://schema.org",
   "@type": "VideoObject",
