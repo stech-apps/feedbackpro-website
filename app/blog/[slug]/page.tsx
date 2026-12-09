@@ -1,19 +1,17 @@
-import fs from 'fs'
-import path from 'path'
-import matter from 'gray-matter'
 import Image from 'next/image'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
+import { formatPostDate, getVisiblePost, getVisiblePosts } from '@/lib/posts'
 
-export const dynamicParams = false
+// Pages for posts that aren't live yet aren't built. Once a post's date arrives
+// its page is generated on its first visit; until then the route returns 404.
+export const dynamicParams = true
+// Rebuild at most once an hour so a scheduled post's 404 turns into the post.
+export const revalidate = 3600
 
 export function generateStaticParams() {
-  const postsDir = path.join(process.cwd(), 'content', 'blog')
-  if (!fs.existsSync(postsDir)) return []
-  return fs
-    .readdirSync(postsDir)
-    .filter((f) => f.endsWith('.mdx'))
-    .map((f) => ({ slug: f.replace('.mdx', '') }))
+  return getVisiblePosts().map((p) => ({ slug: p.slug }))
 }
 
 export async function generateMetadata({
@@ -22,25 +20,17 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  const filePath = path.join(process.cwd(), 'content', 'blog', `${slug}.mdx`)
-  const { data } = matter(fs.readFileSync(filePath, 'utf-8'))
+  const post = getVisiblePost(slug)
+  if (!post) return {}
   return {
-    title: `${data.title} | FeedbackPro Blog`,
-    description: data.excerpt,
+    title: `${post.title} | FeedbackPro Blog`,
+    description: post.excerpt,
     openGraph: {
-      title: data.title,
-      description: data.excerpt,
-      images: data.featuredImage ? [{ url: data.featuredImage }] : [],
+      title: post.title,
+      description: post.excerpt,
+      images: post.featuredImage ? [{ url: post.featuredImage }] : [],
     },
   }
-}
-
-function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  })
 }
 
 export default async function BlogPost({
@@ -49,8 +39,8 @@ export default async function BlogPost({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const filePath = path.join(process.cwd(), 'content', 'blog', `${slug}.mdx`)
-  const { data } = matter(fs.readFileSync(filePath, 'utf-8'))
+  const data = getVisiblePost(slug)
+  if (!data) notFound()
   const { default: Post } = await import(`@/content/blog/${slug}.mdx`)
 
   return (
@@ -86,7 +76,7 @@ export default async function BlogPost({
         </h1>
 
         <p className="text-sm" style={{ color: 'var(--color-fp-muted-2)' }}>
-          {formatDate(data.date)}
+          {data.scheduled ? `Scheduled · ${formatPostDate(data.date)}` : formatPostDate(data.date)}
         </p>
 
         {data.featuredImage && (

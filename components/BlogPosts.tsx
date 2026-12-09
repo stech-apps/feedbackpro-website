@@ -1,54 +1,9 @@
-import fs from 'fs'
-import path from 'path'
-import matter from 'gray-matter'
 import Image from 'next/image'
 import Link from 'next/link'
-
-interface PostMeta {
-  slug: string
-  title: string
-  date: string
-  excerpt: string
-  featuredImage: string
-  category: string
-}
-
-function getLatestPosts(count = 3): PostMeta[] {
-  const postsDir = path.join(process.cwd(), 'content', 'blog')
-  if (!fs.existsSync(postsDir)) return []
-
-  return fs
-    .readdirSync(postsDir)
-    .filter((f) => f.endsWith('.mdx'))
-    .map((file) => {
-      const slug = file.replace('.mdx', '')
-      const raw = fs.readFileSync(path.join(postsDir, file), 'utf-8')
-      const { data } = matter(raw)
-      return {
-        slug,
-        title: data.title ?? '',
-        date: data.date ?? '',
-        excerpt: data.excerpt ?? '',
-        featuredImage: data.featuredImage ?? '',
-        category: data.category ?? '',
-        draft: data.draft ?? false,
-      }
-    })
-    .filter((p) => !p.draft)
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-    .slice(0, count)
-}
-
-function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  })
-}
+import { formatPostDate, getVisiblePosts } from '@/lib/posts'
 
 export default function BlogPosts() {
-  const posts = getLatestPosts(3)
+  const posts = getVisiblePosts().slice(0, 3)
 
   if (posts.length === 0) return null
 
@@ -137,7 +92,7 @@ export default function BlogPosts() {
                   {/* Date + CTA */}
                   <div className="flex items-center justify-between">
                     <span className="text-xs" style={{ color: 'var(--color-fp-muted-2)' }}>
-                      {formatDate(post.date)}
+                      {post.scheduled ? `Scheduled · ${formatPostDate(post.date, 'short')}` : formatPostDate(post.date, 'short')}
                     </span>
                     <span
                       className="text-sm font-semibold"
