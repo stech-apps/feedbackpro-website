@@ -1,20 +1,25 @@
 import type { Metadata } from "next";
-import { Manrope, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import Analytics from "@/components/Analytics";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
-const manrope = Manrope({
+// Fonts are self-hosted (Latin subset, variable weight) so builds don't depend
+// on downloading them from Google Fonts, which failed on Vercel more than once.
+// Licences: app/fonts/*-OFL.txt (SIL Open Font License 1.1).
+const manrope = localFont({
+  src: "./fonts/manrope-latin.woff2",
   variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
+  weight: "200 800",
+  display: "swap",
 });
 
-const inter = Inter({
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
   variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "100 900",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
